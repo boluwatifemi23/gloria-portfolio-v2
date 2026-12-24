@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL Conversion Machine – case study</title>
+<meta name="claude:search" content="A portfolio case study of a lead conversion system built for a real estate group in Lagos, synced both ways with a CRM. It shows recreated app screens with demo data: a CRM contact record and timeline, a live pipeline dashboard, round-robin routing rules, a sequence builder for email, WhatsApp and SMS, a CRM estate pipeline board, a confirm-your-inspection page, a stalled-leads queue, a calls report and an owner-guard log. White monograph layout with black type, a yellow accent and violet app screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ee);--mute:light-dark(#555,#aaa9a3);--con:light-dark(#d8d8d4,#2f2f2c);--soft:light-dark(#f1f1ee,#232321);--y:#ffe600;--app:#fff;--ai:#1d1b26;--am:#6b6880;--al:#e8e6f0;--v:#4b2fd9;--vs:#eeeaff;--ok:#0f8a5f;--warn:#c25700}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+section{padding:60px 20px;border-top:1px solid var(--con)}
+.w{max-width:1180px;margin:0 auto}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.screen{background:var(--app);color:var(--ai);border:1px solid #cfcbdc;box-shadow:0 18px 40px -18px rgba(20,10,60,.35);font-size:14px;line-height:1.45;overflow:hidden}
+.chrome{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#f3f2f7;border-bottom:1px solid #e2e0ea;font-size:12px;color:#77738a}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#d9d6e3;display:inline-block}
+.chrome span{margin-left:10px;background:#fff;border:1px solid #e2e0ea;padding:2px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.app{display:grid;grid-template-columns:170px minmax(0,1fr)}
+.side{background:#1d1b26;color:#cfcbe0;padding:14px 10px;font-size:13px}
+.side b{display:block;color:#fff;font-size:14px;margin-bottom:12px}
+.side div{padding:6px 8px}
+.side .on{background:var(--v);color:#fff}
+.main{padding:16px;min-height:300px}
+.pill{display:inline-block;padding:1px 8px;font-size:12px;border-radius:20px;background:var(--vs);color:var(--v);white-space:nowrap}
+.pill.ok{background:#e2f5ec;color:var(--ok)}.pill.w{background:#fff0e3;color:var(--warn)}.pill.g{background:#eee;color:#555}
+.st td,.st th{padding:7px 8px;border-bottom:1px solid var(--al);text-align:start;white-space:nowrap}
+.st{width:100%;border-collapse:collapse;font-size:13px}
+.st th{color:var(--am);font-weight:500}
+.cap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start}
+.cap h3{font-size:24px;margin-bottom:10px}
+.cap ul{margin:0;padding-left:18px;color:var(--mute);font-size:15.5px}
+.cap li{margin-bottom:6px}
+@media(max-width:860px){.cap{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:52px 20px 56px}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:22px}
+.facts b{display:block;font-size:26px;line-height:1.1}
+.facts span{font-size:13.5px;color:var(--mute)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kp div{border:1px solid var(--al);padding:10px}
+.kp b{display:block;font-size:22px}
+.kp small{color:var(--am)}
+.bars{display:grid;gap:6px;margin-top:4px}
+.br{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px}
+.br i{display:block;height:16px;background:var(--v)}
+.br em{font-style:normal;text-align:end;font-weight:700}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header>
+ <div class="w hero">
+  <div>
+   <h1>The SQL Conversion Machine</h1>
+   <p class="lede" style="margin-top:14px">A lead conversion system I designed, built and run for a Lagos real estate group. It routes every enquiry, nurtures it on email, WhatsApp and SMS, books inspections and shows management the pipeline live.</p>
+   <div class="facts">
+    <div><b>30 min</b><span>to assign every new lead</span></div>
+    <div><b>24 hrs</b><span>before an untouched lead moves on</span></div>
+    <div><b>41</b><span>email, WhatsApp and outreach sequences</span></div>
+    <div><b>7</b><span>estate pipelines, plus mortgage and realtors</span></div>
+   </div>
+   <p class="note" style="margin-top:18px">By Aguedu Uchechukwu Gloria · Live in production since 2026. Screens below are recreated with demo data; real customer data is confidential.</p>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / dashboard</span></div>
+   <div class="app">
+    <div class="side"><b>SQL Machine</b><div class="on">Dashboard</div><div>Leads</div><div>Sequences</div><div>Routing</div><div>Calls</div><div>Stuck leads</div><div>Owner guard</div><div>Reports</div><div>Help &amp; guides</div></div>
+    <div class="main">
+     <div style="display:flex;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap"><b style="font-size:16px">Pipeline this month</b><span class="pill ok">Live mode</span></div>
+     <div class="kp" id="kp"></div>
+     <b style="font-size:13px">Leads by stage</b>
+     <div class="bars" id="stages"></div>
+     <b style="font-size:13px;display:block;margin-top:14px">SDR leaderboard</b>
+     <div class="scroll"><table class="st"><thead><tr><th>SDR</th><th>Leads</th><th>Avg first contact</th><th>Inspections</th><th>SLA</th></tr></thead><tbody id="sdr"></tbody></table></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.sync{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);gap:0;align-items:stretch;margin-top:22px}
+.node{border:2px solid var(--ink);padding:18px}
+.node h4{margin:0 0 8px;font-size:19px;font-weight:700}
+.node ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute)}
+.arrows{display:grid;align-content:center;gap:10px;text-align:center;font-size:13px;font-weight:700}
+.arrows span{display:block;background:var(--y);color:#111;padding:6px 4px}
+.rec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+.fl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 10px;font-size:13px}
+.fl dt{color:var(--am)}.fl dd{margin:0;font-weight:500}
+.tl div{border-left:2px solid var(--v);padding:2px 0 10px 12px;font-size:13px}
+.tl small{color:var(--am);display:block}
+@media(max-width:860px){.sync{grid-template-columns:minmax(0,1fr)}.arrows{grid-template-columns:1fr 1fr;padding:10px 0}.rec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+ <div class="w">
+  <h2>Directly linked to Freshsales: everything updates in the CRM</h2>
+  <p class="lede">The machine and Freshsales talk both ways through the API and webhooks. Sales works in Freshsales as usual; every action the machine takes lands back on the record within seconds.</p>
+  <div class="sync">
+   <div class="node"><h4>Freshsales CRM</h4><ul><li>New lead from a form, chat or DM fires a webhook</li><li>Owner changes, stage moves and activities are read back</li><li>Calls come in from Freshcaller</li><li>Saved views for each estate pipeline</li></ul></div>
+   <div class="arrows"><span>Webhook →</span><span>← API write-back</span></div>
+   <div class="node"><h4>SQL Conversion Machine</h4><ul><li>Assigns the owner and creates the first-call task</li><li>Writes the score, grade and funnel stage (MQL, SAL, SQL)</li><li>Links the lead to its deal in the right estate pipeline</li><li>Logs every email, WhatsApp and SMS as an activity, with replies</li><li>Updates inspection status and call outcomes</li><li>Dashboards embedded back inside Freshsales</li></ul></div>
+  </div>
+  <div class="screen" style="margin-top:28px">
+   <div class="chrome"><i></i><i></i><i></i><span>freshsales / contacts / Halima Y. (recreated view)</span></div>
+   <div class="main rec">
+    <div>
+     <b style="font-size:16px">Halima Y.</b> <span class="pill ok">SQL · 58</span>
+     <dl class="fl" style="margin-top:12px">
+      <dt>Owner</dt><dd>Chiamaka O.</dd>
+      <dt>Estate interest</dt><dd>Palm Grove · Phase 1</dd>
+      <dt>Lead grade</dt><dd>SQL</dd>
+      <dt>Funnel stage</dt><dd>SAL → SQL</dd>
+      <dt>Sequence</dt><dd>Mixed · Inspection nurture (step 4)</dd>
+      <dt>Inspection status</dt><dd>Booked · Sat 10 AM</dd>
+      <dt>Last call</dt><dd>Connected · 4 min</dd>
+      <dt>Source</dt><dd>Meta ads · utm_campaign=palm-grove-dec</dd>
+     </dl>
+    </div>
+    <div class="tl">
+     <b style="font-size:13px;display:block;margin-bottom:8px">Activity timeline</b>
+     <div>Inspection booked for Sat 10 AM via confirm page<small>Updated by SQL Machine · 2 min ago</small></div>
+     <div>WhatsApp reply received; sequence paused, task created for owner<small>Updated by SQL Machine · 1 hr ago</small></div>
+     <div>Call connected, outcome "Interested", 4 min<small>Freshcaller · 1 hr ago</small></div>
+     <div>Accepted as SAL within SLA (12 min)<small>Chiamaka O. · yesterday</small></div>
+     <div>Scored 58, graded SQL; deal created in Palm Grove pipeline<small>Updated by SQL Machine · yesterday</small></div>
+     <div>Assigned to Chiamaka O. by round robin<small>Updated by SQL Machine · yesterday</small></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w cap">
+  <div>
+   <h3>Round-robin routing with rules that protect the team</h3>
+   <ul>
+    <li>Every new lead goes to the next SDR who is on duty.</li>
+    <li>Off-duty SDRs are skipped automatically.</li>
+    <li>A lead nobody touches in 24 hours moves on; after two moves it goes to the sales closer.</li>
+    <li>Mortgage leads follow their own desk and a 16-hour rule.</li>
+   </ul>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / routing</span></div>
+   <div class="main">
+    <b style="font-size:16px">Routing · Land estates</b>
+    <div class="scroll" style="margin-top:10px"><table class="st"><thead><tr><th>SDR</th><th>Status today</th><th>In rotation</th><th>Leads today</th><th>Next in line</th></tr></thead><tbody id="rr"></tbody></table></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:14px" id="rules"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.steplist{display:grid;gap:8px;margin-top:10px}
+.sr{display:grid;grid-template-columns:62px 92px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--al);padding:8px 10px}
+.sr .d{font-weight:700}
+@media(max-width:600px){.sr{grid-template-columns:52px minmax(0,1fr)}.sr .c,.sr .x{grid-column:2}}
+</style>
+<section>
+ <div class="w cap">
+  <div>
+   <h3>Sequences across email, WhatsApp and SMS, in one journey</h3>
+   <ul>
+    <li>16 email and 16 WhatsApp nurture sequences, plus 9 LinkedIn Sales Navigator outreach sequences.</li>
+    <li>Mixed sequences run email, SMS and WhatsApp with exact timing.</li>
+    <li>A reply on any channel stops the rest; an opt-out on any channel removes the person everywhere.</li>
+    <li>A long-term reactivation sequence for leads that aren't ready yet.</li>
+   </ul>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / sequences / mixed-inspection-nurture</span></div>
+   <div class="main">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-size:16px">Mixed · Inspection nurture</b><span><span class="pill ok">Active</span> <span class="pill">Stops on reply</span></span></div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;font-size:13px;color:var(--am)"><span>Enrolled <b style="color:var(--ai)">312</b></span><span>Replied <b style="color:var(--ai)">74</b></span><span>Inspections booked <b style="color:var(--ai)">41</b></span><span>Opted out <b style="color:var(--ai)">6</b></span></div>
+    <div class="steplist" id="steps"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.board{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;min-width:820px}
+.col{background:#f5f4f9;padding:8px}
+.col h4{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between;font-weight:700}
+.card{background:#fff;border:1px solid var(--al);padding:8px;margin-bottom:8px;font-size:12.5px}
+.card b{display:block;font-size:13px}
+.card small{color:var(--am)}
+</style>
+<section>
+ <div class="w">
+  <div class="cap" style="margin-bottom:22px">
+   <div><h3>Every lead linked to a deal in its estate pipeline</h3></div>
+   <ul><li>Website forms map straight into CRM fields, with estate, source and UTMs.</li><li>Each lead becomes a deal in the right estate pipeline, so the board shows the real sales picture.</li><li>Deal fields cut from 95 to the 5 that matter.</li></ul>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>freshsales / deals / pipeline: Palm Grove Estate (recreated view)</span></div>
+   <div class="main scroll"><div class="board" id="board"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.phone{max-width:340px;margin:0 auto;border:10px solid #1d1b26;border-radius:28px;background:#fff;color:var(--ai);overflow:hidden}
+.phone .in{padding:22px 18px 26px;text-align:center}
+.btn{display:block;padding:12px;margin-top:10px;font-weight:700;border:2px solid var(--v)}
+.btn.p{background:var(--v);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;font-size:12px}
+.slots span{border:1px solid var(--al);padding:6px}
+.slots .on{background:var(--vs);border-color:var(--v)}
+</style>
+<section>
+ <div class="w cap">
+  <div>
+   <h3>Booking and confirming inspections</h3>
+   <ul>
+    <li>Emails carry a "Confirm my inspection" button and a "Request a new time" link.</li>
+    <li>Reminders go out before, on the day and after a missed appointment.</li>
+    <li>Reminders come from the lead's own SDR, so replies reach the right person.</li>
+   </ul>
+  </div>
+  <div class="phone">
+   <div class="chrome" style="border-radius:0"><span>confirm site</span></div>
+   <div class="in">
+    <div class="note" style="margin-bottom:6px">Palm Grove Estate · Phase 1</div>
+    <b style="font-size:20px">Confirm your call</b>
+    <p style="font-size:14px;margin:8px auto 0;color:var(--am)">Hi Adaeze, your inspection call with Tolu is set for Saturday, 10:00 AM.</p>
+    <span class="btn p">Confirm my call</span>
+    <span class="btn">Request a new time</span>
+    <div class="slots"><span>Fri 2 PM</span><span class="on">Sat 10 AM</span><span>Sat 1 PM</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w cap">
+  <div>
+   <h3>Stalled leads get the right sequence automatically</h3>
+   <ul>
+    <li>Leads missing key details get a short email and SMS sequence to complete them.</li>
+    <li>Unanswered leads get one call attempt, then slow reactivation.</li>
+    <li>Once details are complete, the next SDR gets a call task.</li>
+   </ul>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / stuck-leads</span></div>
+   <div class="main scroll"><table class="st"><thead><tr><th>Lead</th><th>Missing</th><th>Sequence assigned</th><th>Status</th></tr></thead><tbody id="stuck"></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+ <div class="w">
+  <h2>Accountability the sales team can see</h2>
+  <p class="lede">Every call counted from the phone system, and an owner guard so reps never take a lead someone else is working.</p>
+  <div class="two" style="margin-top:20px">
+   <div class="screen">
+    <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / calls</span></div>
+    <div class="main scroll"><table class="st"><thead><tr><th>SDR</th><th>Attempted</th><th>Connected</th><th>Rate</th></tr></thead><tbody id="calls"></tbody></table></div>
+   </div>
+   <div class="screen">
+    <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / owner-guard</span></div>
+    <div class="main scroll"><table class="st"><thead><tr><th>Lead</th><th>Change</th><th>Decision</th></tr></thead><tbody id="guard"></tbody></table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.lead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--con);border:2px solid var(--con);margin-top:18px}
+.lead div{background:var(--bg);padding:18px}
+.lead b{display:block;font-size:30px;line-height:1.1}
+.lead .y{background:var(--y);color:#111}
+footer{padding:40px 20px 56px;border-top:1px solid var(--con)}
+@media(max-width:860px){.lead{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section>
+ <div class="w">
+  <h2>Lead scoring and the funnel: MQL → SAL → SQL</h2>
+  <p class="lede">Each lead is scored from its form answers. Every MQL creates a 30-minute accept-or-reject task; accepted leads become SALs, and strong buying signals (ready to reserve, three or more plots) fast-track to SQL.</p>
+  <div class="lead">
+   <div class="y"><b>70+</b>Priority SQL: call within 30 minutes</div>
+   <div><b>50–69</b>SQL: call the same day</div>
+   <div><b>30–49</b>MQL: nurture, reviewed weekly</div>
+   <div><b>&lt;30</b>Nurture: long-term sequence</div>
+  </div>
+ </div>
+</section>
+<footer>
+ <div class="w">
+  <p><b>Aguedu Uchechukwu Gloria</b> · Lead generation &amp; conversion · CRM · Full-stack developer</p>
+  <p class="lede">+234 802 358 5979 · uchechuwkugloria44@gmail.com · <a href="https://gloria-portfolio-v2.vercel.app">gloria-portfolio-v2.vercel.app</a> · <a href="https://www.linkedin.com/in/uchechuwku-aguedu-gloria-0b62433b4">LinkedIn</a></p>
+  <p class="note">Built with Node.js, Express, MongoDB, the Freshsales and Freshcaller APIs, SendGrid, WhatsApp templates and an SMS gateway. All names, estates and figures on this page are demo data.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),P=(t,c="")=>`<span class="pill ${c}">${t}</span>`;
+$("kp").innerHTML=[["486","New leads"],["9 min","Avg first contact"],["118","Inspections booked"],["97%","Within SLA"]].map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join("");
+const st=[["New",486],["Contacted",402],["MQL",231],["SAL (accepted)",198],["SQL",142],["Inspection booked",118],["Reserved",37]];
+$("stages").innerHTML=st.map(([l,n])=>`<div class="br"><span>${l}</span><i style="width:${n/486*100}%"></i><em>${n}</em></div>`).join("");
+const sd=[["Tolu A.",104,"7 min",29,"99%"],["Chiamaka O.",98,"8 min",26,"98%"],["Ibrahim S.",95,"11 min",22,"96%"],["Funmi B.",97,"9 min",23,"97%"],["Emeka N.",92,"12 min",18,"94%"]];
+$("sdr").innerHTML=sd.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+const rr=[["Tolu A.","On duty","Yes",4,P("Next","ok")],["Chiamaka O.","On duty","Yes",4,""],["Ibrahim S.","Off today","Skipped",0,P("Off","g")],["Funmi B.","On duty","Yes",3,""],["Emeka N.","On duty","Yes",3,""]];
+$("rr").innerHTML=rr.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+$("rules").innerHTML=[["First contact SLA","30 minutes"],["Reassign if untouched","24 hours"],["After 2 moves","Sales closer"],["Owner protection","On"]].map(([a,b])=>`<div style="background:var(--vs);padding:10px"><small style="color:var(--am)">${a}</small><b style="display:block">${b}</b></div>`).join("");
+const steps=[["Day 0","WhatsApp","Thanks for your interest in Palm Grove. Would a weekday or Saturday inspection suit you?","Utility template"],["Day 0","Email","Your Palm Grove brochure, prices and payment plans","Sent from SDR"],["Day 1","SMS","Your SDR Tolu will call you today. Reply STOP to opt out.",""],["Day 2","Email","What you see at an inspection, and how long it takes",""],["Day 4","WhatsApp","Saturday slots this week: 10 AM or 1 PM. Reply 1 or 2.","Marketing template"],["Day 6","Email","Payment plans explained: outright vs instalments",""],["Day 9","Email","A buyer's story: from inspection to allocation",""],["Day 12","WhatsApp","Last Saturday slots before the price review.","Marketing template"]];
+$("steps").innerHTML=steps.map(([d,c,t,x])=>`<div class="sr"><span class="d">${d}</span><span class="c">${P(c)}</span><span class="t"></span><span class="x">${x?P(x,"g"):""}</span></div>`).join("");
+document.querySelectorAll("#steps .t").forEach((e,i)=>e.textContent=steps[i][2]);
+const cols=[["New lead",[["Kunle A.","Phase 1 · 500 sqm","Meta ads"],["Ngozi E.","Phase 2 · 300 sqm","Website"],["Bayo K.","Phase 1 · 600 sqm","Referral"]]],["Contacted",[["Halima Y.","Phase 1 · 450 sqm","Score 58 · SQL"],["Chidi O.","Phase 2 · 300 sqm","Score 44 · MQL"]]],["Inspection booked",[["Adaeze N.","Sat 10 AM","Confirmed"],["Segun F.","Fri 2 PM","Awaiting confirm"]]],["Inspection done",[["Remi T.","Ready to reserve","Score 81 · Priority SQL"]]],["Reserved",[["Ifeoma U.","Phase 1 · 2 plots","Payment plan"]]]];
+$("board").innerHTML=cols.map(([h,cs])=>`<div class="col"><h4><span>${h}</span><span>${cs.length}</span></h4>${cs.map(c=>`<div class="card"><b>${c[0]}</b>${c[1]}<br><small>${c[2]}</small></div>`).join("")}</div>`).join("");
+const stk=[["Ola M.","Estate choice","Complete-your-details (email + SMS)",P("In sequence")],["Grace D.","Phone number","Complete-your-details (email)",P("In sequence")],["Musa I.","No answer","1 call attempt → reactivation",P("Call task","w")],["Joy E.","—","Details complete → next SDR",P("Done","ok")]];
+$("stuck").innerHTML=stk.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+const cl=[["Tolu A.",212,131,"62%"],["Chiamaka O.",198,118,"60%"],["Funmi B.",187,104,"56%"],["Ibrahim S.",176,92,"52%"]];
+$("calls").innerHTML=cl.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+const gd=[["Kemi L.","Tolu → Emeka",P("Reverted: Tolu followed up","w")],["Daniel O.","Funmi → Ibrahim",P("Allowed: no follow-up","ok")],["Aisha B.","Chiamaka → Tolu",P("Reverted: call logged","w")]];
+$("guard").innerHTML=gd.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>

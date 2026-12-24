@@ -39,6 +39,11 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 <li key={c} className={`rounded-full px-5 py-3 text-sm font-medium ${t.chip}`}>{c}</li>
               ))}
             </ul>
+            {p.demo && (
+              <a href={p.demo} className={`mt-8 inline-block rounded-full px-7 py-4 font-semibold transition ${t.btn}`}>
+                See the system screens (demo data) →
+              </a>
+            )}
           </div>
         </header>
 

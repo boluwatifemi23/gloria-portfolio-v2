@@ -27,6 +27,11 @@ export default function Work() {
                 <Link href={`/work/${p.slug}`} className={`mt-7 inline-block rounded-full px-7 py-4 font-semibold transition ${t.btn}`}>
                   Read the case study →
                 </Link>
+                {p.demo && (
+                  <a href={p.demo} className={`ml-3 mt-7 inline-block rounded-full border-2 border-current px-7 py-[14px] font-semibold`}>
+                    See the system screens →
+                  </a>
+                )}
               </div>
               <ul className={`flex flex-wrap gap-3 ${i % 2 ? "lg:order-1 lg:justify-start" : "lg:justify-end"}`}>
                 {p.chips.map((c) => (

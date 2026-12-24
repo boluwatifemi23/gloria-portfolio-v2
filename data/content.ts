@@ -58,6 +58,7 @@ export type Project = {
   built: string[];
   results: string[];
   stack: string[];
+  demo?: string;
 };
 
 export const projects: Project[] = [
@@ -76,7 +77,9 @@ export const projects: Project[] = [
       "24-hour auto-reassignment for leads nobody has touched, and a sales-closer fallback after two moves.",
       "16 email and 16 WhatsApp nurture sequences, call and inspection reminders, and a confirm and reschedule site.",
       "Reply tracking with SendGrid Inbound Parse, and call data pulled from the Freshcaller API.",
-      "Per-user permissions, bulk sends and a live management dashboard.",
+      "Two-way Freshsales sync: webhooks bring every new lead in, and the API writes owner, score, grade, funnel stage, deal, inspection status and every message back to the CRM record.",
+      "MQL → SAL → SQL workflow with a 30-minute accept-or-reject task, plus mixed email, SMS and WhatsApp sequences that stop on any reply.",
+      "Per-user permissions, bulk sends and a live management dashboard embedded inside Freshsales.",
     ],
     results: [
       "Live in production since October 2026 as the team's only lead-conversion system.",
@@ -84,6 +87,7 @@ export const projects: Project[] = [
       "Calls made outside the CRM are now counted in reports.",
     ],
     stack: ["Node.js", "Express", "MongoDB", "Freshsales API", "Freshcaller API", "SendGrid", "Hostinger"],
+    demo: "/case-studies/sql-conversion-machine.html",
   },
   {
     slug: "kpi-task-platform",
