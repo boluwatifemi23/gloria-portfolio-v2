@@ -90,6 +90,31 @@ export const projects: Project[] = [
     demo: "/case-studies/sql-conversion-machine.html",
   },
   {
+    slug: "lifecycle-email-journeys",
+    label: "Lifecycle · Email & WhatsApp",
+    title: "Lifecycle Email Journeys",
+    summary:
+      "Email, WhatsApp and SMS journeys for several brands, from first enquiry to booking, decision and win-back, with every email tracked so the weak ones get rewritten.",
+    chips: ["SendGrid · Inbound Parse", "Freshsales journeys", "WhatsApp templates · SMS"],
+    theme: "lavender",
+    problem:
+      "Several brands in one real estate group were messaging customers from scattered tools, with no single view of which emails worked, no shared unsubscribe list and customers sometimes receiving the wrong message for their stage.",
+    built: [
+      "One sequence library for every brand and stage, with separate sender domains and approved templates.",
+      "Stage-based journeys for a mortgage programme, where decision emails depend only on the outcome the officer records.",
+      "A 20-email win-back journey, nurture sequences on email and WhatsApp, and mixed journeys that stop on any reply.",
+      "Per-email tracking of opens, clicks, replies and unsubscribes, with replies read back through SendGrid Inbound Parse and logged in the CRM.",
+      "Three older sending apps migrated into one platform, keeping history, analytics and about 26,000 opt-outs.",
+    ],
+    results: [
+      "Every brand runs its own journeys from one place, with one unsubscribe list.",
+      "Weak emails are spotted against their own sequence average and rewritten.",
+      "No customer receives a decision email that doesn't match their outcome.",
+    ],
+    stack: ["SendGrid", "Freshsales", "Freshmarketer", "WhatsApp templates", "Sendchamp SMS", "Node.js", "MongoDB", "HTML email"],
+    demo: "/case-studies/lifecycle-email-journeys.html",
+  },
+  {
     slug: "kpi-task-platform",
     label: "Full-stack · Next.js",
     title: "KPI & Task Management Platform",

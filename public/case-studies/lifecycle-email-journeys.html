@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lifecycle email journeys – case study</title>
+<meta name="claude:search" content="A portfolio case study of lifecycle email, WhatsApp and SMS journeys run from a custom sequence platform and a CRM for a real estate group. Recreated screens with demo data show a sequence library, a per-email performance table with opens, clicks, replies and unsubscribes, a journey map, an HTML email template, CRM marketing journeys and list-health controls. White monograph layout with violet app screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ee);--mute:light-dark(#555,#aaa9a3);--con:light-dark(#d8d8d4,#2f2f2c);--soft:light-dark(#f1f1ee,#232321);--y:#ffe600;--app:#fff;--ai:#1d1b26;--am:#6b6880;--al:#e8e6f0;--v:#4b2fd9;--vs:#eeeaff;--ok:#0f8a5f;--warn:#c25700}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+section{padding:60px 20px;border-top:1px solid var(--con)}
+.w{max-width:1180px;margin:0 auto}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.screen{background:var(--app);color:var(--ai);border:1px solid #cfcbdc;box-shadow:0 18px 40px -18px rgba(20,10,60,.35);font-size:14px;line-height:1.45;overflow:hidden}
+.chrome{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#f3f2f7;border-bottom:1px solid #e2e0ea;font-size:12px;color:#77738a}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#d9d6e3;display:inline-block}
+.chrome span{margin-left:10px;background:#fff;border:1px solid #e2e0ea;padding:2px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.app{display:grid;grid-template-columns:170px minmax(0,1fr)}
+.side{background:#1d1b26;color:#cfcbe0;padding:14px 10px;font-size:13px}
+.side b{display:block;color:#fff;font-size:14px;margin-bottom:12px}
+.side div{padding:6px 8px}
+.side .on{background:var(--v);color:#fff}
+.main{padding:16px;min-height:300px}
+.pill{display:inline-block;padding:1px 8px;font-size:12px;border-radius:20px;background:var(--vs);color:var(--v);white-space:nowrap}
+.pill.ok{background:#e2f5ec;color:var(--ok)}.pill.w{background:#fff0e3;color:var(--warn)}.pill.g{background:#eee;color:#555}
+.st td,.st th{padding:7px 8px;border-bottom:1px solid var(--al);text-align:start;white-space:nowrap}
+.st{width:100%;border-collapse:collapse;font-size:13px}
+.st th{color:var(--am);font-weight:500}
+.cap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start}
+.cap h3{font-size:24px;margin-bottom:10px}
+.cap ul{margin:0;padding-left:18px;color:var(--mute);font-size:15.5px}
+.cap li{margin-bottom:6px}
+@media(max-width:860px){.cap{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:52px 20px 56px}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:22px}
+.facts b{display:block;font-size:26px;line-height:1.1}
+.facts span{font-size:13.5px;color:var(--mute)}
+.ptab td.best{background:#e2f5ec}.ptab td.low{background:#fff0e3}
+.hbar{display:inline-block;height:8px;background:var(--v);vertical-align:middle;margin-right:6px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+ <div class="w hero">
+  <div>
+   <h1>Lifecycle journeys that know which email is working</h1>
+   <p class="lede" style="margin-top:14px">Email, WhatsApp and SMS journeys I run for several brands in a Lagos real estate group, from first enquiry to booking, decision and win-back. Every email is tracked, so the weak ones get rewritten.</p>
+   <div class="facts">
+    <div><b>41</b><span>email, WhatsApp and outreach sequences</span></div>
+    <div><b>20</b><span>emails in the win-back journey</span></div>
+    <div><b>4</b><span>brands with their own journeys and templates</span></div>
+    <div><b>26k</b><span>opt-outs protected in a migration</span></div>
+   </div>
+   <p class="note" style="margin-top:18px">By Aguedu Uchechukwu Gloria · Screens below are recreated with demo data; real customer data is confidential.</p>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / sequences / land-nurture / performance</span></div>
+   <div class="main">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px"><b style="font-size:16px">Land nurture · 16 emails · per-email performance</b><span class="pill ok">Active · 1,240 enrolled</span></div>
+    <div class="scroll"><table class="st ptab"><thead><tr><th>#</th><th>Email</th><th>Open</th><th>Click</th><th>Reply</th><th>Unsub</th></tr></thead><tbody id="perf"></tbody></table></div>
+    <p style="font-size:12.5px;color:var(--am);margin:10px 0 0">Green: best in sequence. Orange: flagged for rewrite (below sequence average on clicks and replies).</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.seqgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.sq{border:1px solid var(--al);padding:10px}
+.sq b{display:block;font-size:14px}
+.sq small{color:var(--am)}
+@media(max-width:600px){.seqgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+ <div class="w cap">
+  <div>
+   <h3>One library for every brand and stage</h3>
+   <ul>
+    <li>Separate journeys, sender domains and templates for each brand.</li>
+    <li>Email, WhatsApp and SMS in one place, with history and unsubscribes kept from three older apps I migrated in.</li>
+    <li>Every sequence shows enrolled, replies and bookings at a glance.</li>
+   </ul>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / sequences</span></div>
+   <div class="main"><b style="font-size:16px">Sequences</b><div class="seqgrid" id="lib"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.map{display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:8px;min-width:780px}
+.stg{background:#f5f4f9;padding:10px}
+.stg h4{margin:0 0 6px;font-size:13px}
+.stg div{background:#fff;border:1px solid var(--al);padding:6px 8px;margin-bottom:6px;font-size:12px}
+</style>
+<section>
+ <div class="w">
+  <div class="cap" style="margin-bottom:22px">
+   <div><h3>Mortgage programme: one journey per pipeline stage</h3></div>
+   <ul><li>Each stage of the mortgage pipeline triggers its own emails, sent from the programme's own domain in its approved template.</li><li>Decision emails depend only on the outcome the officer records: approved, conditional or declined. Nobody gets the wrong news.</li><li>Every customer email is approved by the brand team before it goes live.</li></ul>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / journeys / mortgage-programme</span></div>
+   <div class="main scroll"><div class="map" id="map"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.mail{max-width:420px;margin:0 auto;background:#fff;color:#1d1b26;border:1px solid #e2e0ea;box-shadow:0 18px 40px -18px rgba(20,10,60,.35);font-size:14px}
+.mail .bar{background:#1d1b26;color:#fff;padding:12px 16px;font-weight:700}
+.mail .hero2{height:120px;background:linear-gradient(135deg,#4b2fd9,#8a74ff);display:grid;place-items:center;color:#fff;font-size:20px;font-weight:700;text-align:center;padding:0 16px}
+.mail .bd{padding:16px}
+.mail .cta{display:block;text-align:center;background:var(--v);color:#fff;padding:11px;font-weight:700;margin:14px 0 8px}
+.mail .ft{font-size:11.5px;color:#77738a;border-top:1px solid #eee;padding:10px 16px}
+</style>
+<section>
+ <div class="w cap">
+  <div>
+   <h3>HTML templates built from approved designs</h3>
+   <ul>
+    <li>Built from Figma designs and brand guidelines, with the banner changing per estate.</li>
+    <li>Personalised with the lead's name, estate, SDR and inspection date.</li>
+    <li>Every button is tracked; every email has a working unsubscribe.</li>
+    <li>Reminders come from the lead's own SDR, so replies reach a person.</li>
+   </ul>
+  </div>
+  <div class="mail">
+   <div class="bar">Palm Grove Estate</div>
+   <div class="hero2">Your inspection is on Saturday</div>
+   <div class="bd">
+    <p style="margin:0 0 10px">Hi Adaeze,</p>
+    <p style="margin:0 0 10px">Tolu will meet you at Palm Grove, Phase 1, on <b>Saturday at 10:00 AM</b>. Bring a valid ID; the visit takes about 45 minutes.</p>
+    <span class="cta">Confirm my inspection</span>
+    <p style="margin:0;text-align:center;font-size:13px;color:var(--v)">Request a new time</p>
+   </div>
+   <div class="ft">Sent by Tolu A. · Reply to this email to reach Tolu directly · Unsubscribe</div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w cap">
+  <div>
+   <h3>CRM journeys in Freshsales, too</h3>
+   <ul>
+    <li>Marketing journeys and WhatsApp templates run inside the CRM for its own lists and segments.</li>
+    <li>Contacts that can't receive WhatsApp (not opted in, failed sends) are caught and moved to email.</li>
+    <li>Every send, open, click and reply is logged on the contact record.</li>
+   </ul>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>freshsales / marketing / journeys (recreated view)</span></div>
+   <div class="main scroll"><table class="st"><thead><tr><th>Journey</th><th>Channel</th><th>Entered</th><th>Engaged</th><th>Status</th></tr></thead><tbody id="fsj"></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w cap">
+  <div>
+   <h3>List health, built in</h3>
+   <ul>
+    <li>A reply on any channel stops the rest of the journey; an opt-out on any channel removes the contact everywhere.</li>
+    <li>About 26,000 past opt-outs moved into the global unsubscribe list during a migration.</li>
+    <li>Incomplete leads are contacted by email and SMS only, with near-zero effort asked of them.</li>
+   </ul>
+  </div>
+  <div class="screen">
+   <div class="chrome"><i></i><i></i><i></i><span>sequence-machine / settings / list-health</span></div>
+   <div class="main"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px" id="health"></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <h2>How I decide what to rewrite</h2>
+  <div class="lead" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <div class="y"><b>1</b>Compare each email with its own sequence average, not a generic benchmark.</div>
+   <div><b>2</b>Low opens means fix the subject and timing; low clicks or replies means fix the body and call to action.</div>
+   <div><b>3</b>Watch what each email leads to: replies, bookings and deals, not just opens.</div>
+  </div>
+ </div>
+</section>
+<style>
+.lead{display:grid;gap:2px;background:var(--con);border:2px solid var(--con);margin-top:18px}
+.lead div{background:var(--bg);padding:18px;font-size:15.5px}
+.lead b{display:block;font-size:30px;line-height:1.1}
+.lead .y{background:var(--y);color:#111}
+footer{padding:40px 20px 56px;border-top:1px solid var(--con)}
+@media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+<footer>
+ <div class="w">
+  <p><b>Aguedu Uchechukwu Gloria</b> · Email &amp; lifecycle · CRM · Full-stack developer</p>
+  <p class="lede">+234 802 358 5979 · uchechuwkugloria44@gmail.com · <a href="https://gloria-portfolio-v2.vercel.app">gloria-portfolio-v2.vercel.app</a> · <a href="https://www.linkedin.com/in/uchechuwku-aguedu-gloria-0b62433b4">LinkedIn</a></p>
+  <p class="note">Built with Node.js, MongoDB, SendGrid (with Inbound Parse for replies), the Freshsales API, WhatsApp templates and an SMS gateway. All names, estates and figures on this page are demo data.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),P=(t,c="")=>`<span class="pill ${c}">${t}</span>`;
+const pf=[["Welcome: your brochure and prices",62,14,3.1,0.2],["How an inspection works",55,11,2.4,0.3],["Payment plans explained",58,18,4.2,0.2],["A buyer's story",41,5,0.8,0.6],["Saturday slots this week",53,16,5.6,0.3],["Why this location",44,6,1.0,0.5],["Questions buyers ask",49,9,2.9,0.3],["Last slots before price review",57,15,4.8,0.4]];
+const bo=Math.max(...pf.map(r=>r[3])),lo=Math.min(...pf.map(r=>r[3]));
+$("perf").innerHTML=pf.map((r,i)=>{const c=r[3]===bo?"best":r[3]===lo?"low":"";return `<tr><td>${i+1}</td><td class="${c}"></td><td><span class="hbar" style="width:${r[1]*.6}px"></span>${r[1]}%</td><td>${r[2]}%</td><td>${r[3]}%</td><td>${r[4]}%</td></tr>`}).join("");
+document.querySelectorAll("#perf tr").forEach((tr,i)=>tr.children[1].textContent=pf[i][0]);
+const lib=[["Land nurture","16 emails · 1,240 enrolled · 47 replies",P("Email")],["Land nurture (WhatsApp)","16 messages · 980 enrolled",P("WhatsApp")],["Mixed · Inspection nurture","8 steps · stops on reply",P("Mixed")],["Client reactivation (win-back)","20 emails · 2,300 enrolled",P("Email")],["Mortgage programme stages","6 stage journeys",P("Email")],["Realtor network","48 steps · twice a week",P("WhatsApp")],["Complete your details","3 steps · email and SMS",P("Mixed")],["LinkedIn outreach","9 sequences",P("Outreach","g")]];
+$("lib").innerHTML=lib.map(([b,s,p])=>`<div class="sq"><b>${b}</b><small>${s}</small><div style="margin-top:6px">${p} ${P("Active","ok")}</div></div>`).join("");
+const mp=[["Applied",["Thanks, what happens next","Documents checklist"]],["Documents in",["We have your documents","Day-3 status update"]],["Under review",["What the review covers","Weekly update"]],["Inspection",["Book your inspection","Reminder and directions"]],["Decision",["Approved","Conditional approval","Declined, with next steps"]],["Offer",["Your offer and timeline","Next steps reminder"]]];
+$("map").innerHTML=mp.map(([h,es])=>`<div class="stg"><h4>${h}</h4>${es.map(e=>`<div>${e}</div>`).join("")}</div>`).join("");
+const fs=[["New leads welcome","Email","860","41%",P("Running","ok")],["Estate follow-up templates","WhatsApp","640","38%",P("Running","ok")],["Not opted in → email fallback","Email","104","29%",P("Running","ok")],["Event invite","Email + WhatsApp","1,120","22%",P("Ended","g")]];
+$("fsj").innerHTML=fs.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+$("health").innerHTML=[["Stop on reply (any channel)","On"],["Opt-out removes everywhere","On"],["Global unsubscribes","26,214"],["WhatsApp opt-in check","On"],["Sender","Per brand domain"],["Bounce handling","Auto-suppress"]].map(([a,b])=>`<div style="background:var(--vs);padding:10px"><small style="color:var(--am)">${a}</small><b style="display:block">${b}</b></div>`).join("");
+}
+</script>
+</body>
+</html>
