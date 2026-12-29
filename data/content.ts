@@ -59,9 +59,92 @@ export type Project = {
   results: string[];
   stack: string[];
   demo?: string;
+  live?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "fenwa-credit",
+    label: "AI agent · RAG · Automation",
+    title: "Fenwa Credit: AI Operations Agent",
+    summary:
+      "An AI agent for a Lagos lender that reads customer messages in English and Nigerian Pidgin, answers from the lender's own documents with sources, and decides what it can send alone and what needs a person.",
+    chips: ["Gemini API · RAG with embeddings", "English + Nigerian Pidgin", "48-message test set", "Live demo"],
+    theme: "purple",
+    problem:
+      "Small lenders get loan questions on WhatsApp, email and the website all day. Officers answer the same questions again and again, reply late, and sometimes give answers that don't match the lender's own rules. Customers also send BVNs and card numbers in plain chat.",
+    built: [
+      "Ada, an AI agent that reads each message, finds the intent and language (English or Pidgin), and drafts a reply.",
+      "Retrieval-augmented generation (RAG): the lender's policy documents are split into chunks and embedded with Gemini, and answers quote only what is found, with the source shown.",
+      "Redaction of BVNs, card numbers and PINs before any text reaches the model.",
+      "A deterministic rule layer that can only make the agent more careful: money topics, low confidence or ungrounded answers go to a person instead of being sent.",
+      "An ops console with inbox, loan applications, round-robin officer assignment, agent log (intent, confidence, sources, rules fired, model, tokens, time) and settings.",
+      "A 48-message test set, a third in Pidgin, scoring intent, action, language and whether the right document was retrieved.",
+      "Cost controls: response caching, a daily model cap, and an offline fallback so it keeps working if the model is down.",
+    ],
+    results: [
+      "Live demo anyone can try, with every step of the agent's decision shown.",
+      "Policy answers come with sources; answers it can't ground go to a person.",
+      "Sensitive numbers never reach the AI model.",
+      "Runs on free tiers (Gemini, Turso, Vercel).",
+    ],
+    stack: ["Next.js 16", "TypeScript", "Gemini API", "Gemini embeddings", "Zod", "Drizzle ORM", "Turso", "Tailwind CSS", "Vercel"],
+    live: "https://fenwa-credit.vercel.app/try-ada",
+  },
+  {
+    slug: "kora-estates",
+    label: "HubSpot · Revenue ops",
+    title: "Kora Estates: Lead-to-Sale on HubSpot",
+    summary:
+      "A real estate lead-to-sale system connected to a live HubSpot CRM: scored enquiries, agent rotation, first-call timers, escalation, a seven-stage pipeline and a sales dashboard.",
+    chips: ["HubSpot CRM API · Resend", "Scoring · Rotation · Escalation", "Live demo"],
+    theme: "lavender",
+    problem:
+      "Lagos property developers pay for ads but lose buyers: enquiries are scattered across WhatsApp and DMs, first calls are slow, follow-up is missing, and nobody can tell which ads bring paying buyers.",
+    built: [
+      "A short enquiry form that records the source, blocks spam and merges repeat enquiries into one lead.",
+      "Lead scoring out of 100 on arrival (Hot 70+, Warm 40+) and rotation to the next available agent.",
+      "A sales console with a Today view and first-call timers: one working hour for Hot leads, four for Warm, with escalation to the next agent and then the manager.",
+      "A drag-and-drop seven-stage pipeline where every move syncs to HubSpot as a contact with a linked deal.",
+      "Automation the free HubSpot plan doesn't offer, run by the app itself, through a retrying, rate-limited API queue with a full sync log.",
+      "Confirmation emails and inspection reminders through Resend.",
+      "A dashboard with conversion, speed to first call, no-shows and a weighted forecast by source, agent and estate, with Excel export.",
+    ],
+    results: [
+      "12 automations running on their own, across 14 pages.",
+      "2 live integrations: HubSpot and Resend.",
+      "0 accessibility errors against WCAG 2.1 AA.",
+    ],
+    stack: ["Next.js 16", "TypeScript", "HubSpot CRM API", "Resend", "Turso", "Drizzle ORM", "Chart.js", "Tailwind CSS", "Vercel"],
+    live: "https://kora-estates-two.vercel.app/",
+    demo: "https://kora-estates-two.vercel.app/case-study",
+  },
+  {
+    slug: "hr-service-desk",
+    label: "HR ops · Automation",
+    title: "HR Service Desk",
+    summary:
+      "An HR request desk where requests route themselves, approvers get reminded, late items escalate, and birthdays and anniversaries are celebrated automatically, connected to Microsoft 365.",
+    chips: ["Outlook · Teams · Excel", "Working-hours SLA clock", "Live demo"],
+    theme: "deep",
+    problem:
+      "HR teams spend their days chasing people: approvals sit in inboxes, staff follow up by email, documents arrive late, and engagement work like birthdays gets forgotten.",
+    built: [
+      "One place for leave, letters, record updates and onboarding, with auto-routing, reminders and escalation.",
+      "A working-hours clock that skips weekends and Nigerian public holidays.",
+      "Required documents asked for in the first form, so nothing comes back for missing papers.",
+      "People & Culture tools: birthdays, anniversaries, a content calendar and pulse surveys.",
+      "An HR console plus an employee self-service portal connected to it.",
+      "An audit log of who changed what, with a second check on sensitive changes.",
+      "Outlook emails, Teams approval cards and celebration posts, and Excel import and export.",
+    ],
+    results: [
+      "Requests resolve faster in the demo data, with far fewer hand-written follow-ups.",
+      "Celebrations go out on the day, automatically.",
+    ],
+    stack: ["Next.js", "TypeScript", "Turso", "Chart.js", "Tailwind CSS", "Microsoft 365", "Vercel"],
+    live: "https://hr-service-desk.vercel.app/",
+  },
   {
     slug: "sql-conversion-machine",
     label: "Full-stack · Revenue ops",

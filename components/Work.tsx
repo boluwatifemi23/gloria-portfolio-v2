@@ -24,14 +24,21 @@ export default function Work() {
                 </p>
                 <h3 className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{p.title}</h3>
                 <p className={`mt-4 max-w-2xl text-lg leading-relaxed ${t.sub}`}>{p.summary}</p>
-                <Link href={`/work/${p.slug}`} className={`mt-7 inline-block rounded-full px-7 py-4 font-semibold transition ${t.btn}`}>
+                <div className="mt-7 flex flex-wrap gap-3">
+                <Link href={`/work/${p.slug}`} className={`inline-block rounded-full px-7 py-4 font-semibold transition ${t.btn}`}>
                   Read the case study →
                 </Link>
-                {p.demo && (
-                  <a href={p.demo} className={`ml-3 mt-7 inline-block rounded-full border-2 border-current px-7 py-[14px] font-semibold`}>
+                {p.live && (
+                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full border-2 border-current px-7 py-[14px] font-semibold">
+                    Try the live app ↗<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+                {p.demo && !p.live && (
+                  <a href={p.demo} className={`inline-block rounded-full border-2 border-current px-7 py-[14px] font-semibold`}>
                     See the system screens →
                   </a>
                 )}
+                </div>
               </div>
               <ul className={`flex flex-wrap gap-3 ${i % 2 ? "lg:order-1 lg:justify-start" : "lg:justify-end"}`}>
                 {p.chips.map((c) => (
