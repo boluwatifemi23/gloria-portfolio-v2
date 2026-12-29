@@ -60,7 +60,10 @@ export type Project = {
   stack: string[];
   demo?: string;
   live?: string;
+  shots?: Shot[];
 };
+
+export type Shot = { src: string; w: number; h: number; alt: string; caption: string };
 
 export const projects: Project[] = [
   {
@@ -89,6 +92,14 @@ export const projects: Project[] = [
       "Runs on free tiers (Gemini, Turso, Vercel).",
     ],
     stack: ["Next.js 16", "TypeScript", "Gemini API", "Gemini embeddings", "Zod", "Drizzle ORM", "Turso", "Tailwind CSS", "Vercel"],
+    shots: [
+      { src: "/work/fenwa-credit/01-try-ada.webp", w: 1600, h: 844, alt: "Try Ada page: a Pidgin question about collateral, Ada's six steps, and the reply sent with its source", caption: "Ask Ada anything: every step she takes is shown, from the document lookup (RAG) to the final decision and the source she quoted." },
+      { src: "/work/fenwa-credit/02-held-for-officer.webp", w: 1600, h: 1000, alt: "A conversation where Ada held her draft for a loan officer because it involves money", caption: "When money is involved, Ada drafts but a person decides. The rules that fired are listed next to the application checklist." },
+      { src: "/work/fenwa-credit/03-inbox.webp", w: 1600, h: 1000, alt: "Ops console inbox with counts and Ada's action on each message", caption: "One inbox for WhatsApp, email and the website, with what Ada did on each message." },
+      { src: "/work/fenwa-credit/04-knowledge-base.webp", w: 1600, h: 1000, alt: "Knowledge base page listing the lender's policy documents and a search box", caption: "The knowledge base Ada answers from: 8 policy documents split into 30 searchable passages." },
+      { src: "/work/fenwa-credit/05-agent-log.webp", w: 1600, h: 1000, alt: "Agent log table with intent, decision, rules fired and model for each message", caption: "The agent log: what Ada understood, what she decided, which rules fired, and the cost of every call." },
+      { src: "/work/fenwa-credit/06-website.webp", w: 1600, h: 1000, alt: "Fenwa Credit public website home page", caption: "The lender's public website, where customers apply and can try Ada." },
+    ],
     live: "https://fenwa-credit.vercel.app/try-ada",
   },
   {
@@ -116,6 +127,14 @@ export const projects: Project[] = [
       "0 accessibility errors against WCAG 2.1 AA.",
     ],
     stack: ["Next.js 16", "TypeScript", "HubSpot CRM API", "Resend", "Turso", "Drizzle ORM", "Chart.js", "Tailwind CSS", "Vercel"],
+    shots: [
+      { src: "/work/kora-estates/01-dashboard.webp", w: 1600, h: 744, alt: "Kora sales dashboard with enquiries, conversion, speed to first call and forecast", caption: "The sales dashboard: enquiries, conversion to deposit, speed to first call and a weighted forecast." },
+      { src: "/work/kora-estates/02-pipeline.webp", w: 1600, h: 753, alt: "Drag-and-drop pipeline board with leads in each stage", caption: "The seven-stage pipeline. Every move syncs to HubSpot." },
+      { src: "/work/kora-estates/03-hubspot-hot-leads.webp", w: 1428, h: 732, alt: "HubSpot contacts view filtered to Hot leads with Kora score, grade and agent columns", caption: "Inside the real HubSpot account: a saved Hot Leads view with the app's score, grade and agent properties." },
+      { src: "/work/kora-estates/04-today-queue.webp", w: 1600, h: 748, alt: "Agent Today view listing calls due with first-call timers", caption: "Each agent's Today view, sorted by urgency, with a first-call timer on every new lead." },
+      { src: "/work/kora-estates/05-sync-log.webp", w: 1600, h: 747, alt: "HubSpot sync log listing every API call and its result", caption: "The sync log: every HubSpot API call, its result, and a link to the record." },
+      { src: "/work/kora-estates/06-enquiry-form.webp", w: 1600, h: 754, alt: "Kora Estates enquiry form on the website", caption: "The short enquiry form that scores and assigns each lead the moment it arrives." },
+    ],
     live: "https://kora-estates-two.vercel.app/",
     demo: "https://kora-estates-two.vercel.app/case-study",
   },
@@ -143,6 +162,14 @@ export const projects: Project[] = [
       "Celebrations go out on the day, automatically.",
     ],
     stack: ["Next.js", "TypeScript", "Turso", "Chart.js", "Tailwind CSS", "Microsoft 365", "Vercel"],
+    shots: [
+      { src: "/work/hr-service-desk/01-dashboard.webp", w: 1600, h: 1000, alt: "HR dashboard with open requests, overdue items and what the system did", caption: "The HR dashboard: requests that need someone, and everything the system chased on its own." },
+      { src: "/work/hr-service-desk/02-approvals.webp", w: 1600, h: 1000, alt: "Approvals page with an escalated bank letter request and its timeline", caption: "Approvals with a full timeline: reminders, escalation and the letter preview in one place." },
+      { src: "/work/hr-service-desk/03-employee-portal.webp", w: 1600, h: 1000, alt: "Three phone screens of the employee self-service portal", caption: "The employee portal on a phone: birthday greeting, request tracker and a manager's view." },
+      { src: "/work/hr-service-desk/04-onboarding.webp", w: 1600, h: 1000, alt: "Onboarding checklists for two new starters", caption: "Onboarding checklists that track every step for each new starter." },
+      { src: "/work/hr-service-desk/05-pulse-surveys.webp", w: 1600, h: 1000, alt: "People and Culture pulse survey results with charts", caption: "People & Culture: pulse surveys with results over time." },
+      { src: "/work/hr-service-desk/06-website.webp", w: 1600, h: 1000, alt: "HR Service Desk landing page: HR that chases itself", caption: "The product's landing page." },
+    ],
     live: "https://hr-service-desk.vercel.app/",
   },
   {

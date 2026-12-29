@@ -54,6 +54,27 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </div>
         </header>
 
+        {p.shots?.length ? (
+          <section aria-labelledby="screens-title" className={`${t.bg} ${t.text} px-5 pb-16 sm:px-8 sm:pb-24`}>
+            <div className="mx-auto max-w-6xl">
+              <h2 id="screens-title" className={`font-display text-sm font-bold uppercase tracking-[0.2em] ${t.label}`}>
+                Inside the app
+              </h2>
+              <div className="mt-6 grid gap-8 md:grid-cols-2">
+                {p.shots.map((s, k) => (
+                  <figure key={s.src} className={k === 0 ? "md:col-span-2" : ""}>
+                    <a href={s.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/10">
+                      <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading={k < 2 ? "eager" : "lazy"} className="h-auto w-full" />
+                      <span className="sr-only"> (open full size in a new tab)</span>
+                    </a>
+                    <figcaption className={`mt-3 text-base leading-relaxed ${t.sub}`}>{s.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         <section className="border-t-4 border-lavender bg-white px-5 py-16 text-ink sm:px-8 sm:py-20">
           <div className="mx-auto grid max-w-5xl gap-6 lg:gap-12 lg:grid-cols-[1fr_2fr]">
             <h2 className="font-display text-3xl font-bold">The problem</h2>
